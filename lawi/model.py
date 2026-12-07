@@ -109,17 +109,17 @@ def train(symbol: str, ticker: str, days: int = 365) -> dict:
     )
 
     for fold, (train_idx, val_idx) in enumerate(tscv.split(X)):
-    X_tr, X_val = X[train_idx], X[val_idx]
-    y_tr, y_val = y[train_idx], y[val_idx]
-    # Skip fold if training split has fewer than 2 unique classes
-    if len(np.unique(y_tr)) < 2:
-        logger.warning(f"[{symbol}] Fold {fold+1}/5 skipped — only 1 class in training split")
-        continue
-    model.fit(X_tr, y_tr, eval_set=[(X_val, y_val)], verbose=False)
-    preds = model.predict(X_val)
-    acc   = accuracy_score(y_val, preds)
-    acc_list.append(acc)
-    logger.info(f"[{symbol}] Fold {fold+1}/5 accuracy: {acc:.3f}")
+      X_tr, X_val = X[train_idx], X[val_idx]
+      y_tr, y_val = y[train_idx], y[val_idx]
+      # Skip fold if training split has fewer than 2 unique classes
+      if len(np.unique(y_tr)) < 2:
+          logger.warning(f"[{symbol}] Fold {fold+1}/5 skipped — only 1 class in training split")
+          continue
+      model.fit(X_tr, y_tr, eval_set=[(X_val, y_val)], verbose=False)
+      preds = model.predict(X_val)
+      acc   = accuracy_score(y_val, preds)
+      acc_list.append(acc)
+      logger.info(f"[{symbol}] Fold {fold+1}/5 accuracy: {acc:.3f}")
 
 # If all folds were skipped, fall back to fitting on all data without eval_set
 if not acc_list:
