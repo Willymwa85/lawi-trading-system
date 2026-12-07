@@ -115,7 +115,7 @@ def train(symbol: str, ticker: str, days: int = 365) -> dict:
         if len(np.unique(y_tr)) < 2:
             logger.warning(f"[{symbol}] Fold {fold+1}/5 skipped -- only 1 class in training split")
             continue
-        model.fit(X_tr, y_tr, eval_set=[(X_val, y_val)], verbose=False)
+        model.fit(X_tr, y_tr, verbose=False)
         preds = model.predict(X_val)
         acc   = accuracy_score(y_val, preds)
         acc_list.append(acc)
